@@ -47,13 +47,13 @@ Lorsqu'une publicité est détectée sur Netflix, Skipix :
 3. Ouvrez le navigateur et allez sur `chrome://extensions` (ou `edge://extensions`)
 4. Activez le **mode développeur** (toggle en haut à droite)
 5. Cliquez sur **Charger décompacté**
-6. Sélectionnez le dossier `dist/` généré
+6. Sélectionnez le dossier `release/` généré
 
 ### Firefox
 
 1. Allez sur `about:debugging#/runtime/this-firefox`
 2. Cliquez sur **Charger un module complémentaires temporaire**
-3. Sélectionnez n'importe quel fichier dans le dossier `dist/`
+3. Sélectionnez n'importe quel fichier dans le dossier `release/`
 
 ---
 

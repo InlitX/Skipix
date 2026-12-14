@@ -1,3 +1,5 @@
+var api = globalThis.browser || globalThis.chrome;
+
 var tr = {
   en: { on: 'ON', off: 'OFF', skip: 'Skip Ads', saved: 'Saved', skipped: 'Skipped', ads: 'Ads', clear: 'Clear' },
   es: { on: 'ON', off: 'OFF', skip: 'Saltar Anuncios', saved: 'Ahorrado', skipped: 'Saltados', ads: 'Anuncios', clear: 'Limpiar' },
@@ -25,7 +27,7 @@ function fmt(s) {
 }
 
 function load() {
-  browser.storage.local.get('skipix_stats').then(function(r) {
+  api.storage.local.get('skipix_stats').then(function(r) {
     if (r.skipix_stats) {
       var s = r.skipix_stats;
       document.getElementById('tm').textContent = fmt(s.adTime || 0);
@@ -34,7 +36,7 @@ function load() {
     }
   }).catch(function() {});
   
-  browser.storage.sync.get(['settings', 'language']).then(function(r) {
+  api.storage.sync.get(['settings', 'language']).then(function(r) {
     if (r.language) { lang = r.language; updateLangUI(); }
     if (r.settings) {
       enabled = r.settings.Core ? r.settings.Core.skipAd !== false : true;
@@ -50,7 +52,7 @@ document.addEventListener('visibilitychange', function() {
   if (!document.hidden) { load(); }
 });
 
-browser.storage.onChanged.addListener(function(changes, area) {
+api.storage.onChanged.addListener(function(changes, area) {
   if (area === 'sync' && changes.settings) { load(); }
   if (area === 'local' && changes.skipix_stats) { load(); }
 });
@@ -93,7 +95,7 @@ for (var i = 0; i < langOpts.length; i++) {
     dm.classList.remove('open'); 
     updateLangUI(); 
     updateUI(); 
-    browser.storage.sync.set({ language: lang }); 
+    api.storage.sync.set({ language: lang }); 
   };
 }
 
@@ -111,11 +113,11 @@ if (tc) tc.onclick = function() {
   document.getElementById('st').classList.toggle('on');
   tc.classList.toggle('active');
   updateUI();
-  browser.storage.sync.get(['settings']).then(function(r) { 
+  api.storage.sync.get(['settings']).then(function(r) { 
     var s = r.settings || {}; 
     s.Core = s.Core || {}; 
     s.Core.skipAd = enabled; 
-    browser.storage.sync.set({ settings: s }); 
+    api.storage.sync.set({ settings: s }); 
   });
 };
 
@@ -123,7 +125,7 @@ var trash = document.getElementById('trash');
 if (trash) trash.onclick = function() {
   var emptyStats = { adTime: 0, segments: 0 };
   localStorage.setItem('skipix_stats', JSON.stringify(emptyStats));
-  browser.storage.local.set({ skipix_stats: emptyStats }).catch(function() {});
+  api.storage.local.set({ skipix_stats: emptyStats }).catch(function() {});
   document.getElementById('tm').textContent = '0s';
   document.getElementById('sk').textContent = '0';
   document.getElementById('ad').textContent = '0';

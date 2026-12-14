@@ -1,6 +1,8 @@
 (function() {
   'use strict';
 
+  var api = globalThis.browser || globalThis.chrome;
+
   var isEdge = /edg/i.test(navigator.userAgent);
   var normalSpeed = 1;
   var isSkippingAd = false;
@@ -16,7 +18,7 @@
   }
 
   function saveStats(stats) {
-    browser.storage.local.set({ skipix_stats: stats }).catch(function() {});
+    api.storage.local.set({ skipix_stats: stats }).catch(function() {});
   }
 
   function getAdSignature(adSpan) {
@@ -40,7 +42,7 @@
       }
 
       if (adTime > 2 && !isSkippingAd) {
-        browser.storage.local.get('skipix_stats').then(function(r) {
+        api.storage.local.get('skipix_stats').then(function(r) {
           var stats = r.skipix_stats || { adTime: 0, segments: 0 };
           var newSig = adTime + '_' + Date.now();
 

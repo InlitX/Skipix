@@ -46,13 +46,13 @@ Cuando se detecta un anuncio en Netflix, Skipix:
 3. Abre el navegador y ve a `chrome://extensions` (o `edge://extensions`)
 4. Activa el **Modo desarrollador** (interruptor en la esquina superior derecha)
 5. Haz clic en **Cargar descomprimida**
-6. Selecciona la carpeta `dist/` generada por la compilación
+6. Selecciona la carpeta `release/` generada por la compilación
 
 ### Firefox
 
 1. Ve a `about:debugging#/runtime/this-firefox`
 2. Haz clic en **Cargar complemento temporal**
-3. Selecciona cualquier archivo dentro de la carpeta `dist/`
+3. Selecciona cualquier archivo dentro de la carpeta `release/`
 
 ---
 

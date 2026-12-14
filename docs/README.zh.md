@@ -46,13 +46,13 @@ Skipix 是一个轻量级浏览器扩展，能自动检测并跳过 Netflix 广�
 3. 打开浏览器，访问 `chrome://extensions`（或 `edge://extensions`）
 4. 开启**开发者模式**（右上角切换开关）
 5. 点击**加载已解压的扩展程序**
-6. 选择构建生成的 `dist/` 文件夹
+6. 选择构建生成的 `release/` 文件夹
 
 ### Firefox
 
 1. 访问 `about:debugging#/runtime/this-firefox`
 2. 点击**临时载入附加组件**
-3. 选择 `dist/` 文件夹中的任意文件
+3. 选择 `release/` 文件夹中的任意文件
 
 ---
 
